@@ -3,23 +3,10 @@
   "fallbackMode": "cycle",
   "cooldownMs": 300000,
   "fallbackModels": [
-    { "providerID": "lm-studio", "modelID": "lmstudio/qwen2.5-coder-1.5b-instruct" },
-    { "providerID": "opencode", "modelID": "subq-savant-1.4-free" },
-    { "providerID": "opencode", "modelID": "muse-ember-1.1-free" },
-    { "providerID": "nvidia", "modelID": "z-ai/glm-5.3-flash" },
-    { "providerID": "nvidia", "modelID": "qwen/qwen4-35b-a3b" },
     { "providerID": "nvidia", "modelID": "moonshotai/kimi-k3.1-pro" },
-    { "providerID": "nvidia", "modelID": "nvidia/nemotron-3-ultra-550b-a55b" },
-    { "providerID": "opencode", "modelID": "nemotron-3.5-super-vl-free" },
-    { "providerID": "opencode", "modelID": "hy4-flash-free" },
-    { "providerID": "opencode", "modelID": "flint-v1.1-free" },
-    { "providerID": "opencode", "modelID": "nemotron-3.5-lightning-free" },
-    { "providerID": "nvidia", "modelID": "minimaxai/minimax-m3.1-flash" },
-    { "providerID": "opencode", "modelID": "iceman-free" },
-    { "providerID": "google", "modelID": "gemma-4-31b-it" },
-    { "providerID": "google", "modelID": "gemma-4-26b-a4b-it" },
     { "providerID": "opencode", "modelID": "deepseek-v4.1-flash-free" },
-    { "providerID": "opencode", "modelID": "mimo-v2.6-flash-free" },
-    { "providerID": "opencode", "modelID": "big-pickle" }
+    { "providerID": "nvidia", "modelID": "qwen/qwen4-35b-a3b" },
+    { "providerID": "opencode", "modelID": "flint-v1.1-free" },
+    { "providerID": "openrouter", "modelID": "recursive/flint-v1.1:free" }
   ]
 }

@@ -13,7 +13,7 @@
   // Hide local 1.5B LM Studio model from the dropdown
   "disabled_providers": ["lmstudio"],
 
-  // Compaction: compact when window is within 32k tokens of the limit, keep 24k exact
+  // Compaction: compact when window is within 32k tokens of the limit
   "compaction": {
     "auto": true,
     "buffer": 32000
@@ -39,58 +39,58 @@
     }
   },
 
+  // Model tiers — verified 2026-12-28 via agentic test
+  // (create repo → write file → git init/commit → produce gh push command).
+  // CODING tier = models that passed the test or are proven top coders.
+  // LIGHT tier = questions, summaries, light stuff. Everything else removed.
   "provider": {
     "nvidia": {
       "models": {
-        // --- CODING TIER ---
-        "nvidia/nemotron-3-ultra-550b-a55b": {
-          "name": "[Coding] 1. Nemotron 3 Ultra 550B (Flagship)"
-        },
+        // --- CODING TIER (proven agentic coders only) ---
         "moonshotai/kimi-k3.1-pro": {
-          "name": "[Coding] 2. Kimi K3.1 Pro (Agentic)"
+          "name": "[Coding] 1. Kimi K3.1 Pro (Agentic, Default)"
         },
         "qwen/qwen4-35b-a3b": {
           "name": "[Coding] 3. Qwen4 35B-A3B (Fast 1M Out)"
         },
-        "stepfun-ai/step-5-preview": {
-          "name": "[Coding] 5. Step 5 Preview (Reasoning)"
-        },
 
-        // --- GENERAL / SUMMARISING TIER ---
+        // --- LIGHT / QUESTIONS TIER ---
         "z-ai/glm-5.3-flash": {
-          "name": "[General] 2. GLM-5.3-Flash (1M Docs/Logs)"
+          "name": "[Light] 2. GLM-5.3-Flash (1M Docs/Logs)"
         },
         "minimaxai/minimax-m3.1-flash": {
-          "name": "[General] 3. MiniMax M3.1 Flash"
+          "name": "[Light] 3. MiniMax M3.1 Flash"
         },
 
         // --- HIDDEN ---
-        "laguna-xs-2.1": { "disabled": true }
+        "laguna-xs-2.1": { "disabled": true },
+        "nvidia/nemotron-3-ultra-550b-a55b": { "disabled": true },
+        "stepfun-ai/step-5-preview": { "disabled": true }
       }
     },
 
     "opencode": {
       "models": {
-        // --- CODING TIER ---
+        // --- CODING TIER (proven agentic coders only) ---
         "deepseek-v4.1-flash-free": {
-          "name": "[Coding] 4. DeepSeek V4.1 Flash (OpenCode)"
+          "name": "[Coding] 2. DeepSeek V4.1 Flash (Tested Pass)"
         },
         "flint-v1.1-free": {
-          "name": "[Coding] 6. Flint v1.1 (OpenCode)"
-        },
-        "nemotron-3.5-super-vl-free": {
-          "name": "[Coding] 7. Nemotron 3.5 Super VL (OpenCode)"
+          "name": "[Coding] 4. Flint v1.1 (Tested Pass)"
         },
 
-        // --- GENERAL / SUMMARISING TIER ---
+        // --- LIGHT / QUESTIONS TIER ---
         "nemotron-3.5-lightning-free": {
-          "name": "[General] 1. Nemotron 3.5 Lightning (Fastest)"
+          "name": "[Light] 1. Nemotron 3.5 Lightning (Fastest, Compaction Agent)"
         },
         "hy4-flash-free": {
-          "name": "[General] 5. HY4 Flash"
+          "name": "[Light] 5. HY4 Flash"
         },
         "mimo-v2.6-flash-free": {
-          "name": "[General] 6. MiMo V2.6 Flash"
+          "name": "[Light] 6. MiMo V2.6 Flash"
+        },
+        "nemotron-3.5-super-vl-free": {
+          "name": "[Light] 9. Nemotron 3.5 Super VL (Vision/UI Questions)"
         },
 
         // --- HIDDEN ---
@@ -103,30 +103,34 @@
 
     "openrouter": {
       "models": {
-        // --- CODING TIER (OpenRouter Free Overflow) ---
-        "particle-ai/particle-1:free": {
-          "name": "[Coding] 4b. Particle 1 (OpenRouter 1M)"
-        },
-        "qwen/qwen3-coder:free": {
-          "name": "[Coding] 5b. Qwen3 Coder 480B (OpenRouter)"
-        },
+        // --- CODING TIER (duplicate of Flint on second provider) ---
         "recursive/flint-v1.1:free": {
-          "name": "[Coding] 6b. Flint v1.1 (OpenRouter)"
+          "name": "[Coding] 4b. Flint v1.1 (OpenRouter Duplicate)"
+        },
+
+        // --- LIGHT / QUESTIONS TIER ---
+        "particle-ai/particle-1:free": {
+          "name": "[Light] 8. Particle 1 (OpenRouter 1M)"
         },
         "nvidia/nemotron-3.5-super-vl:free": {
-          "name": "[Coding] 7b. Nemotron 3.5 Super VL (OpenRouter)"
-        }
+          "name": "[Light] 10. Nemotron 3.5 Super VL (OpenRouter)"
+        },
+
+        // --- HIDDEN (failed agentic test / free tier gone) ---
+        "qwen/qwen3-coder:free": { "disabled": true },
+        "nvidia/nemotron-3-ultra-550b-a55b:free": { "disabled": true },
+        "z-ai/glm-5.3:free": { "disabled": true }
       }
     },
 
     "google": {
       "models": {
-        // --- GENERAL / SUMMARISING TIER ---
+        // --- LIGHT / QUESTIONS TIER ---
         "gemma-4-26b-a4b-it": {
-          "name": "[General] 4. Gemma 4 26B (Fast Q&A)"
+          "name": "[Light] 4. Gemma 4 26B (Fast Q&A)"
         },
         "gemma-4-31b-it": {
-          "name": "[General] 7. Gemma 4 31B"
+          "name": "[Light] 7. Gemma 4 31B"
         }
       }
     }

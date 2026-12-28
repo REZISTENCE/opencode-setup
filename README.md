@@ -71,25 +71,35 @@ Copy-Item plugins\context-guard\index.ts "$env:USERPROFILE\.config\opencode\plug
 | `SETUP.md` | Detailed step-by-step replication guide |
 | `scripts/setup.ps1` | PowerShell script to automate installation |
 
-## Default Model Chain
+## Model Tiers (verified by agentic test, 2026-12-28)
 
-1. **`nvidia/moonshotai/kimi-k3.1-pro`** — 1M context, vision-capable, default coding model
-2. **`opencode/deepseek-v4.1-flash-free`** — OpenCode free, strong coder
-3. **`nvidia/qwen/qwen4-35b-a3b`** — NVIDIA NIM, 1M output tokens
-4. `openrouter/particle-ai/particle-1:free` — OpenRouter overflow
-5. `nvidia/stepfun-ai/step-5-preview` — Reasoning model
-6. `openrouter/qwen/qwen3-coder:free` — Qwen3 Coder 480B
-7. `opencode/flint-v1.1-free` + `openrouter/recursive/flint-v1.1:free` — Dual Flint failover
-8. `opencode/nemotron-3.5-super-vl-free` + `openrouter/nvidia/nemotron-3.5-super-vl:free` — Vision/UI backup
-9. `nvidia/z-ai/glm-5.3-flash` — 1M docs/logs
-10. `opencode/nemotron-3.5-lightning-free` — Fastest general model (also compaction agent)
-11. `google/gemma-4-26b-a4b-it` — Fast Q&A
+Every model was tested against a 4-part **coder bar**: real tool use, git execution
+(with self-recovery from errors), out-of-the-box reasoning, and producing a correct
+`gh` push command. Only models that passed (or are proven top coders) are in the
+coding tier; everything else moved to the light tier or was disabled.
 
-## Hidden Models (disabled in picker)
+### [Coding] tier — coding fallback chain (competent only)
 
-These are kept in config but marked `disabled: true` so they don't clutter the model selector:
-- `laguna-xs-2.1` (NVIDIA)
-- `subq-savant-1.4-free`, `muse-ember-1.1-free`, `iceman-free`, `big-pickle` (OpenCode)
+1. **`nvidia/moonshotai/kimi-k3.1-pro`** — default, agentic, vision, 1M ctx
+2. **`opencode/deepseek-v4.1-flash-free`** — tested, strong coder
+3. **`nvidia/qwen/qwen4-35b-a3b`** — fast, 1M output tokens
+4. **`opencode/flint-v1.1-free`** — tested PASS (adapts to PowerShell quirks)
+4b. **`openrouter/recursive/flint-v1.1:free`** — same model, second provider
+
+### [Light] tier — questions, summaries, light stuff
+
+1. `opencode/nemotron-3.5-lightning-free` (also small_model + compaction agent)
+2. `nvidia/z-ai/glm-5.3-flash` · 3. `nvidia/minimaxai/minimax-m3.1-flash`
+4. `google/gemma-4-26b-a4b-it` · 5. `opencode/hy4-flash-free`
+6. `opencode/mimo-v2.6-flash-free` · 7. `google/gemma-4-31b-it`
+8. `openrouter/particle-ai/particle-1:free`
+9. `opencode/nemotron-3.5-super-vl-free` · 10. `openrouter/nvidia/nemotron-3.5-super-vl:free`
+
+### Disabled (failed test or dead endpoints — kept for future revival)
+
+`laguna-xs-2.1`, `nvidia/nemotron-3-ultra-550b-a55b` (+ `:free` via OpenRouter),
+`stepfun-ai/step-5-preview`, `qwen/qwen3-coder:free` (free tier discontinued),
+`z-ai/glm-5.3:free`, `subq-savant-1.4-free`, `muse-ember-1.1-free`, `iceman-free`, `big-pickle`
 
 ## Local AI Stack
 
