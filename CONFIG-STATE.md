@@ -146,7 +146,18 @@ Context-overflow guard: detects overflow errors the fallback plugin ignores, esc
 
 Supporting installs: GitHub MCP binary at `C:\tools\mcp\github-mcp-server.exe`; `uv` 0.14 at `~\.local\bin` (runs Python reference servers on bundled Python 3.11).
 
-**Tool-list overhead warning:** github-mcp (49) + REA (68) + playwright (25) + filesystem (18) ≈ 160 extra tools in every session's context. Toggle `enabled: false` on servers you don't need per-project to keep context lean.
+**Tool-list overhead warning:** github-mcp (49) + REA (68) + playwright (25) + filesystem (18) ≈ 160 extra tools in every session's context. **All 5 new servers are `enabled: false` by default (2026-12-28)** — flip them on per-project with:
+```powershell
+& ~\.config\opencode\scripts\mcp-toggle.ps1 github-mcp -On
+```
+
+## 8b. Project folder & Controlled Folder Access (2026-12-28)
+
+- New project root: **`D:\Projects`** — ACLs: Users `(OI)(CI)M`, Administrators/SYSTEM full; write-tested. Outside CFA's protected set.
+- CFA re-enabled via `C:\tools\enable-cfa.ps1` (elevated); allow-listed: opencode-cli, node, git, gh, powershell, pwsh, uv, uvx.
+- Old project (`D:\TempSAVES\DOCS\Default Project`) migrates with:
+  `robocopy "D:\TempSAVES\DOCS\Default Project" "D:\Projects\Default Project" /E /MOVE`
+- Re-run `enable-cfa.ps1` after OpenCode CLI updates (versioned exe path changes).
 
 **Gotchas fixed during setup:**
 - PowerShell 5.1 turns `gh auth token`'s stderr expiry warning into a fatal error under `ErrorActionPreference=Stop` → wrapper relaxes it around the call

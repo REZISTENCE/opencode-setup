@@ -51,14 +51,14 @@
         "-File",
         "C:\\tools\\mcp\\github-mcp-start.ps1"
       ],
-      "enabled": true
+      "enabled": false
     },
 
     // Context7 — up-to-date library/framework documentation
     "context7": {
       "type": "remote",
       "url": "https://mcp.context7.com/mcp",
-      "enabled": true
+      "enabled": false
     },
 
     // Playwright MCP — browser automation via installed Chrome (channel), headless
@@ -71,7 +71,7 @@
         "--browser", "chrome",
         "--headless"
       ],
-      "enabled": true
+      "enabled": false
     },
 
     // Reference server: git (uvx runs it on its own bundled Python 3.10+)
@@ -85,7 +85,7 @@
         "--repository", "D:\\TempSAVES\\DOCS\\Default Project",
         "--repository", "C:\\Users\\JUSTJ\\.config\\opencode"
       ],
-      "enabled": true
+      "enabled": false
     },
 
     // Reference server: filesystem (scoped to project + config roots)
@@ -98,7 +98,7 @@
         "D:\\TempSAVES\\DOCS",
         "C:\\Users\\JUSTJ\\.config\\opencode"
       ],
-      "enabled": true
+      "enabled": false
     }
   },
 
