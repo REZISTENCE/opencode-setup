@@ -133,7 +133,28 @@ Context-overflow guard: detects overflow errors the fallback plugin ignores, esc
 
 ---
 
-## 7. Quick Commands
+## 8. MCP Servers (added 2026-12-28, all connected & verified)
+
+| Server | Type | Tools | Notes |
+|---|---|---|---|
+| `reverse-engineer-anything` | local (npx rea-agents@1.0.0) | 68 | REA + Ghidra 12.2 + JDK 25 |
+| `github-mcp` | local (native binary v2.4.2) | 49 | Token fetched fresh at start from `gh` keyring via `scripts/github-mcp-start.ps1`; or set `GITHUB_PAT` for a non-expiring fine-grained PAT |
+| `context7` | remote (`https://mcp.context7.com/mcp`) | 2 | Live library/framework docs |
+| `playwright` | local (`@playwright/mcp@0.0.88`) | 25 | Uses installed Chrome via `--browser chrome --headless` (no browser download) |
+| `mcp-git` | local (`uvx mcp-server-git`) | — | Reference server; needs `"protocol": "2026-07-28"` (new MCP Python SDK); scoped to config repo |
+| `mcp-filesystem` | local (`@modelcontextprotocol/server-filesystem@2.6.0`) | 18 | Scoped to `D:\TempSAVES\DOCS` + config dir |
+
+Supporting installs: GitHub MCP binary at `C:\tools\mcp\github-mcp-server.exe`; `uv` 0.14 at `~\.local\bin` (runs Python reference servers on bundled Python 3.11).
+
+**Tool-list overhead warning:** github-mcp (49) + REA (68) + playwright (25) + filesystem (18) ≈ 160 extra tools in every session's context. Toggle `enabled: false` on servers you don't need per-project to keep context lean.
+
+**Gotchas fixed during setup:**
+- PowerShell 5.1 turns `gh auth token`'s stderr expiry warning into a fatal error under `ErrorActionPreference=Stop` → wrapper relaxes it around the call
+- New MCP Python SDK serves protocol `2026-07-28`; OpenCode needs explicit `"protocol"` per server
+
+---
+
+## 9. Quick Commands
 
 ```powershell
 & "C:\Users\JUSTJ\AppData\Roaming\rune-opencode.stable\cli\2.6.7-x64-28499b3e75ea\opencode-cli.exe" models

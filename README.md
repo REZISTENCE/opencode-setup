@@ -71,6 +71,19 @@ Copy-Item plugins\context-guard\index.ts "$env:USERPROFILE\.config\opencode\plug
 | `SETUP.md` | Detailed step-by-step replication guide |
 | `scripts/setup.ps1` | PowerShell script to automate installation |
 
+## MCP Servers (added 2026-12-28)
+
+| Server | What it gives you |
+|---|---|
+| `github-mcp` (native binary v2.4.2) | 49 GitHub tools: repos, PRs, issues, actions, code search. Token fetched fresh from `gh` keyring at start (or `GITHUB_PAT`) |
+| `context7` (remote) | Live, up-to-date library/framework docs before writing code |
+| `playwright` (`@playwright/mcp@0.0.88`) | 25 browser-automation tools; drives your installed Chrome headless |
+| `mcp-git` (uvx reference server) | Git repo operations; needs `"protocol": "2026-07-28"` |
+| `mcp-filesystem` (reference server) | Scoped file access to `D:\TempSAVES\DOCS` + config dir |
+| `reverse-engineer-anything` | 68 REA tools (binaries, decompile, web bundles) + Ghidra |
+
+`scripts/setup.ps1` installs the supporting pieces (GitHub MCP binary, uv). Note the tool-list overhead: ~160 extra tools ride in every session — toggle `enabled: false` per server for lean sessions.
+
 ## Model Tiers (verified by agentic test, 2026-12-28)
 
 Every model was tested against a 4-part **coder bar**: real tool use, git execution

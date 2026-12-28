@@ -28,8 +28,9 @@
     }
   },
 
-  // Reverse Engineer Anything (REA) + Ghidra 12.2 MCP Server
+  // MCP servers — added 2026-12-28
   "mcp": {
+    // Reverse Engineer Anything (REA) + Ghidra 12.2 MCP Server
     "reverse-engineer-anything": {
       "type": "local",
       "command": ["npx.cmd", "-y", "rea-agents@1.0.0", "mcp"],
@@ -38,6 +39,66 @@
         "GHIDRA_INSTALL_DIR": "C:\\tools\\ghidra_12.2_PUBLIC",
         "JAVA_HOME": "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.0.36-hotspot"
       }
+    },
+
+    // GitHub MCP (native binary v2.4.2; token fetched fresh from gh keyring at start,
+    // or GITHUB_PAT env var if you prefer a non-expiring fine-grained PAT)
+    "github-mcp": {
+      "type": "local",
+      "command": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-File",
+        "C:\\tools\\mcp\\github-mcp-start.ps1"
+      ],
+      "enabled": true
+    },
+
+    // Context7 — up-to-date library/framework documentation
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true
+    },
+
+    // Playwright MCP — browser automation via installed Chrome (channel), headless
+    "playwright": {
+      "type": "local",
+      "command": [
+        "C:\\Program Files\\nodejs\\npx.cmd",
+        "-y",
+        "@playwright/mcp@0.0.88",
+        "--browser", "chrome",
+        "--headless"
+      ],
+      "enabled": true
+    },
+
+    // Reference server: git (uvx runs it on its own bundled Python 3.10+)
+    // protocol: current mcp Python SDK serves 2026-07-28; OpenCode must be told explicitly
+    "mcp-git": {
+      "type": "local",
+      "protocol": "2026-07-28",
+      "command": [
+        "C:\\Users\\JUSTJ\\.local\\bin\\uvx.exe",
+        "mcp-server-git",
+        "--repository", "D:\\TempSAVES\\DOCS\\Default Project",
+        "--repository", "C:\\Users\\JUSTJ\\.config\\opencode"
+      ],
+      "enabled": true
+    },
+
+    // Reference server: filesystem (scoped to project + config roots)
+    "mcp-filesystem": {
+      "type": "local",
+      "command": [
+        "C:\\Program Files\\nodejs\\npx.cmd",
+        "-y",
+        "@modelcontextprotocol/server-filesystem@2.6.0",
+        "D:\\TempSAVES\\DOCS",
+        "C:\\Users\\JUSTJ\\.config\\opencode"
+      ],
+      "enabled": true
     }
   },
 

@@ -25,6 +25,17 @@
 |---|---|---|
 | `@opencode-ai/plugin` | 1.18.25 | OpenCode plugin SDK (see `package.json`) |
 
+## MCP Servers (added 2026-12-28)
+
+| Server | Runtime needed |
+|---|---|
+| `github-mcp` | Native binary `github-mcp-server.exe` v2.4.2 at `C:\tools\mcp\` (download from GitHub releases); token via `gh` keyring wrapper (`scripts/github-mcp-start.ps1`) or `GITHUB_PAT` env var |
+| `context7` | None (remote endpoint) |
+| `playwright` | Node + `@playwright/mcp@0.0.88` via npx; uses installed Chrome (channel), no browser download |
+| `mcp-git` | `uv`/`uvx` at `~\.local\bin` (runs `mcp-server-git` on bundled Python 3.11); `"protocol": "2026-07-28"` required |
+| `mcp-filesystem` | Node + `@modelcontextprotocol/server-filesystem@2.6.0` via npx |
+| `reverse-engineer-anything` | Node + `rea-agents@1.0.0` + Ghidra 12.2 + JDK 25 |
+
 ## REA MCP Server
 
 The REA (Reverse Engineer Anything) MCP server is invoked via npx:
