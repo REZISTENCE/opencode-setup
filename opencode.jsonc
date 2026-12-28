@@ -1,0 +1,134 @@
+{
+  "$schema": "https://opencode.ai",
+
+  // Automatic rate-limit & timeout failover plugin
+  "plugins": [
+    "opencode-runtime-fallback"
+  ],
+
+  // Default flagship model for coding/REA & lightweight model for background summaries
+  "model": "nvidia/moonshotai/kimi-k3.1-pro",
+  "small_model": "opencode/nemotron-3.5-lightning-free",
+
+  // Hide local 1.5B LM Studio model from the dropdown
+  "disabled_providers": ["lmstudio"],
+
+  // Compaction: compact when window is within 32k tokens of the limit, keep 24k exact
+  "compaction": {
+    "auto": true,
+    "buffer": 32000
+  },
+
+  // Agents: dedicated model for compaction/summarisation turns (non-reasoning, free)
+  "agents": {
+    "compaction": {
+      "model": "opencode/nemotron-3.5-lightning-free"
+    }
+  },
+
+  // Reverse Engineer Anything (REA) + Ghidra 12.2 MCP Server
+  "mcp": {
+    "reverse-engineer-anything": {
+      "type": "local",
+      "command": ["npx.cmd", "-y", "rea-agents@latest", "mcp"],
+      "enabled": true,
+      "environment": {
+        "GHIDRA_INSTALL_DIR": "C:\\tools\\ghidra_12.2_PUBLIC",
+        "JAVA_HOME": "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.0.36-hotspot"
+      }
+    }
+  },
+
+  "provider": {
+    "nvidia": {
+      "models": {
+        // --- CODING TIER ---
+        "nvidia/nemotron-3-ultra-550b-a55b": {
+          "name": "[Coding] 1. Nemotron 3 Ultra 550B (Flagship)"
+        },
+        "moonshotai/kimi-k3.1-pro": {
+          "name": "[Coding] 2. Kimi K3.1 Pro (Agentic)"
+        },
+        "qwen/qwen4-35b-a3b": {
+          "name": "[Coding] 3. Qwen4 35B-A3B (Fast 1M Out)"
+        },
+        "stepfun-ai/step-5-preview": {
+          "name": "[Coding] 5. Step 5 Preview (Reasoning)"
+        },
+
+        // --- GENERAL / SUMMARISING TIER ---
+        "z-ai/glm-5.3-flash": {
+          "name": "[General] 2. GLM-5.3-Flash (1M Docs/Logs)"
+        },
+        "minimaxai/minimax-m3.1-flash": {
+          "name": "[General] 3. MiniMax M3.1 Flash"
+        },
+
+        // --- HIDDEN ---
+        "laguna-xs-2.1": { "disabled": true }
+      }
+    },
+
+    "opencode": {
+      "models": {
+        // --- CODING TIER ---
+        "deepseek-v4.1-flash-free": {
+          "name": "[Coding] 4. DeepSeek V4.1 Flash (OpenCode)"
+        },
+        "flint-v1.1-free": {
+          "name": "[Coding] 6. Flint v1.1 (OpenCode)"
+        },
+        "nemotron-3.5-super-vl-free": {
+          "name": "[Coding] 7. Nemotron 3.5 Super VL (OpenCode)"
+        },
+
+        // --- GENERAL / SUMMARISING TIER ---
+        "nemotron-3.5-lightning-free": {
+          "name": "[General] 1. Nemotron 3.5 Lightning (Fastest)"
+        },
+        "hy4-flash-free": {
+          "name": "[General] 5. HY4 Flash"
+        },
+        "mimo-v2.6-flash-free": {
+          "name": "[General] 6. MiMo V2.6 Flash"
+        },
+
+        // --- HIDDEN ---
+        "subq-savant-1.4-free": { "disabled": true },
+        "muse-ember-1.1-free": { "disabled": true },
+        "iceman-free": { "disabled": true },
+        "big-pickle": { "disabled": true }
+      }
+    },
+
+    "openrouter": {
+      "models": {
+        // --- CODING TIER (OpenRouter Free Overflow) ---
+        "particle-ai/particle-1:free": {
+          "name": "[Coding] 4b. Particle 1 (OpenRouter 1M)"
+        },
+        "qwen/qwen3-coder:free": {
+          "name": "[Coding] 5b. Qwen3 Coder 480B (OpenRouter)"
+        },
+        "recursive/flint-v1.1:free": {
+          "name": "[Coding] 6b. Flint v1.1 (OpenRouter)"
+        },
+        "nvidia/nemotron-3.5-super-vl:free": {
+          "name": "[Coding] 7b. Nemotron 3.5 Super VL (OpenRouter)"
+        }
+      }
+    },
+
+    "google": {
+      "models": {
+        // --- GENERAL / SUMMARISING TIER ---
+        "gemma-4-26b-a4b-it": {
+          "name": "[General] 4. Gemma 4 26B (Fast Q&A)"
+        },
+        "gemma-4-31b-it": {
+          "name": "[General] 7. Gemma 4 31B"
+        }
+      }
+    }
+  }
+}

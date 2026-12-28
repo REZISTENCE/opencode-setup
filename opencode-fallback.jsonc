@@ -1,0 +1,29 @@
+{
+  "enabled": true,
+  "notify_on_fallback": true,
+  "cooldown_seconds": 60,
+  "timeout_seconds": 30,
+
+  "fallback_models": [
+    // Primary Coding (NVIDIA NIM & OpenCode)
+    "nvidia/moonshotai/kimi-k3.1-pro",
+    "opencode/deepseek-v4.1-flash-free",
+    "nvidia/qwen/qwen4-35b-a3b",
+    "openrouter/particle-ai/particle-1:free",
+    "nvidia/stepfun-ai/step-5-preview",
+    "openrouter/qwen/qwen3-coder:free",
+
+    // Dual Flint Failover (OpenCode -> OpenRouter)
+    "opencode/flint-v1.1-free",
+    "openrouter/recursive/flint-v1.1:free",
+
+    // Vision / UI Backup
+    "opencode/nemotron-3.5-super-vl-free",
+    "openrouter/nvidia/nemotron-3.5-super-vl:free",
+
+    // Fast General / Summarising Fallbacks
+    "nvidia/z-ai/glm-5.3-flash",
+    "opencode/nemotron-3.5-lightning-free",
+    "google/gemma-4-26b-a4b-it"
+  ]
+}
