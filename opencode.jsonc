@@ -19,10 +19,12 @@
     "buffer": 32000
   },
 
-  // Agents: dedicated model for compaction/summarisation turns (non-reasoning, free)
+  // Agents: dedicated text-only model for compaction/summarisation turns.
+  // google/gemini-2.5-flash not in catalog; 2.5-flash-lite deprecated by Google;
+  // 3.5-flash-lite is the live successor (tested OK 2026-12-28).
   "agents": {
     "compaction": {
-      "model": "opencode/nemotron-3.5-lightning-free"
+      "model": "google/gemini-3.5-flash-lite"
     }
   },
 

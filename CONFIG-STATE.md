@@ -49,8 +49,11 @@ Bonus: both failed runs were **rescued live** by `opencode-runtime-fallback` (au
 ### Compaction
 ```jsonc
 "compaction": { "auto": true, "buffer": 32000 },
-"agents": { "compaction": { "model": "opencode/nemotron-3.5-lightning-free" } }
+"agents": { "compaction": { "model": "google/gemini-3.5-flash-lite" } }
 ```
+Compaction agent history: requested `google/gemini-2.5-flash` (not in catalog) →
+`google/gemini-2.5-flash-lite` (deprecated by Google API) → `google/gemini-3.5-flash-lite`
+(live successor, tested OK). Text-only, fast, non-reasoning flash tier.
 
 ### MCP — REA
 `npx.cmd -y rea-agents@1.0.0 mcp` · Ghidra 12.2 · JDK 25
@@ -65,7 +68,7 @@ Bonus: both failed runs were **rescued live** by `opencode-runtime-fallback` (au
 4b. `openrouter/recursive/flint-v1.1:free` (duplicate on 2nd provider)
 
 **[Light] — questions / summaries / light stuff (10 slots):**
-1. `opencode/nemotron-3.5-lightning-free` (also compaction agent)
+1. `opencode/nemotron-3.5-lightning-free` (also small_model)
 2. `nvidia/z-ai/glm-5.3-flash`
 3. `nvidia/minimaxai/minimax-m3.1-flash`
 4. `google/gemma-4-26b-a4b-it`

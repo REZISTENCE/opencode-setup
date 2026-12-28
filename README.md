@@ -88,7 +88,7 @@ coding tier; everything else moved to the light tier or was disabled.
 
 ### [Light] tier — questions, summaries, light stuff
 
-1. `opencode/nemotron-3.5-lightning-free` (also small_model + compaction agent)
+1. `opencode/nemotron-3.5-lightning-free` (also small_model)
 2. `nvidia/z-ai/glm-5.3-flash` · 3. `nvidia/minimaxai/minimax-m3.1-flash`
 4. `google/gemma-4-26b-a4b-it` · 5. `opencode/hy4-flash-free`
 6. `opencode/mimo-v2.6-flash-free` · 7. `google/gemma-4-31b-it`
