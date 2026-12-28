@@ -30,7 +30,7 @@
   "mcp": {
     "reverse-engineer-anything": {
       "type": "local",
-      "command": ["npx.cmd", "-y", "rea-agents@latest", "mcp"],
+      "command": ["npx.cmd", "-y", "rea-agents@1.0.0", "mcp"],
       "enabled": true,
       "environment": {
         "GHIDRA_INSTALL_DIR": "C:\\tools\\ghidra_12.2_PUBLIC",
