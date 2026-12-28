@@ -1,5 +1,4 @@
 node_modules/
-package.json
 package-lock.json
 bun.lock
 *.log
@@ -7,6 +6,7 @@ context-guard.log.jsonl
 *.backup
 *.recovery
 .opencode/
+service.json
 .idea/
 .vscode/
 .DS_Store
