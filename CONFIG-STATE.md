@@ -157,7 +157,10 @@ Supporting installs: GitHub MCP binary at `C:\tools\mcp\github-mcp-server.exe`; 
 - CFA re-enabled via `C:\tools\enable-cfa.ps1` (elevated); allow-listed: opencode-cli, node, git, gh, powershell, pwsh, uv, uvx.
 - Old project (`D:\TempSAVES\DOCS\Default Project`) migrates with:
   `robocopy "D:\TempSAVES\DOCS\Default Project" "D:\Projects\Default Project" /E /MOVE`
-- Re-run `enable-cfa.ps1` after OpenCode CLI updates (versioned exe path changes).
+- **Self-healing allow-list:** `C:\tools\enable-cfa.ps1` resolves the opencode-cli exe at
+  runtime (never hardcodes the versioned path) and a scheduled task
+  (`CFA AllowList Refresh`, logon + daily 12:00, elevated) re-runs it automatically after
+  any CLI update. Manual re-run is optional, not required.
 
 **Gotchas fixed during setup:**
 - PowerShell 5.1 turns `gh auth token`'s stderr expiry warning into a fatal error under `ErrorActionPreference=Stop` → wrapper relaxes it around the call
