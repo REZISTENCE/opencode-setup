@@ -80,7 +80,7 @@ Copy-Item plugins\context-guard\index.ts "$env:USERPROFILE\.config\opencode\plug
 | `context7` (remote) | Live, up-to-date library/framework docs before writing code |
 | `playwright` (`@playwright/mcp@0.0.88`) | 25 browser-automation tools; drives your installed Chrome headless |
 | `mcp-git` (uvx reference server) | Git repo operations; needs `"protocol": "2026-07-28"` |
-| `mcp-filesystem` (reference server) | Scoped file access to `D:\TempSAVES\DOCS` + config dir |
+| `mcp-filesystem` (reference server) | Scoped file access to `D:\Projects` + config dir |
 | `reverse-engineer-anything` | 68 REA tools (binaries, decompile, web bundles) + Ghidra |
 
 `scripts/setup.ps1` installs the supporting pieces (GitHub MCP binary, uv). Note the tool-list overhead: ~160 extra tools ride in every session — toggle `enabled: false` per server for lean sessions.

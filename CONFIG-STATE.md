@@ -141,8 +141,8 @@ Context-overflow guard: detects overflow errors the fallback plugin ignores, esc
 | `github-mcp` | local (native binary v2.4.2) | 49 | Token fetched fresh at start from `gh` keyring via `scripts/github-mcp-start.ps1`; or set `GITHUB_PAT` for a non-expiring fine-grained PAT |
 | `context7` | remote (`https://mcp.context7.com/mcp`) | 2 | Live library/framework docs |
 | `playwright` | local (`@playwright/mcp@0.0.88`) | 25 | Uses installed Chrome via `--browser chrome --headless` (no browser download) |
-| `mcp-git` | local (`uvx mcp-server-git`) | — | Reference server; needs `"protocol": "2026-07-28"` (new MCP Python SDK); scoped to config repo |
-| `mcp-filesystem` | local (`@modelcontextprotocol/server-filesystem@2.6.0`) | 18 | Scoped to `D:\TempSAVES\DOCS` + config dir |
+| `mcp-git` | local (`uvx mcp-server-git`) | — | Reference server; needs `"protocol": "2026-07-28"` (new MCP Python SDK); scoped to config repo + `D:\Projects\Default Project` |
+| `mcp-filesystem` | local (`@modelcontextprotocol/server-filesystem@2.6.0`) | 18 | Scoped to `D:\Projects` + config dir |
 
 Supporting installs: GitHub MCP binary at `C:\tools\mcp\github-mcp-server.exe`; `uv` 0.14 at `~\.local\bin` (runs Python reference servers on bundled Python 3.11).
 
@@ -151,12 +151,12 @@ Supporting installs: GitHub MCP binary at `C:\tools\mcp\github-mcp-server.exe`; 
 & ~\.config\opencode\scripts\mcp-toggle.ps1 github-mcp -On
 ```
 
-## 8b. Project folder & Controlled Folder Access (2026-12-28)
+## 8b. Project folder & Controlled Folder Access (2026-12-28, migrated 2026-12-29)
 
-- New project root: **`D:\Projects`** — ACLs: Users `(OI)(CI)M`, Administrators/SYSTEM full; write-tested. Outside CFA's protected set.
+- Project root: **`D:\Projects`** — ACLs: Users `(OI)(CI)M`, Administrators/SYSTEM full; write-tested. Outside CFA's protected set.
 - CFA re-enabled via `C:\tools\enable-cfa.ps1` (elevated); allow-listed: opencode-cli, node, git, gh, powershell, pwsh, uv, uvx.
-- Old project (`D:\TempSAVES\DOCS\Default Project`) migrates with:
-  `robocopy "D:\TempSAVES\DOCS\Default Project" "D:\Projects\Default Project" /E /MOVE`
+- Default project migrated to **`D:\Projects\Default Project`** (2026-12-29); MCP paths point there (`mcp-git` repo + `mcp-filesystem` under `D:\Projects`).
+- `D:\TempSAVES\DOCS\Default Project` is a leftover copy (`node_modules`, `target`, `dist`, `opencode-github-setup` were not copied); safe to delete once nothing is running from it.
 - **Self-healing allow-list:** `C:\tools\enable-cfa.ps1` resolves the opencode-cli exe at
   runtime (never hardcodes the versioned path) and a scheduled task
   (`CFA AllowList Refresh`, logon + daily 12:00, elevated) re-runs it automatically after

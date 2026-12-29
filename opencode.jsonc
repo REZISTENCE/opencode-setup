@@ -82,7 +82,7 @@
       "command": [
         "C:\\Users\\JUSTJ\\.local\\bin\\uvx.exe",
         "mcp-server-git",
-        "--repository", "D:\\TempSAVES\\DOCS\\Default Project",
+        "--repository", "D:\\Projects\\Default Project",
         "--repository", "C:\\Users\\JUSTJ\\.config\\opencode"
       ],
       "enabled": false
@@ -95,7 +95,7 @@
         "C:\\Program Files\\nodejs\\npx.cmd",
         "-y",
         "@modelcontextprotocol/server-filesystem@2.6.0",
-        "D:\\TempSAVES\\DOCS",
+        "D:\\Projects",
         "C:\\Users\\JUSTJ\\.config\\opencode"
       ],
       "enabled": false
