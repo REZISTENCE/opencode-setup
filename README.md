@@ -68,6 +68,7 @@ Copy-Item plugins\context-guard\index.ts "$env:USERPROFILE\.config\opencode\plug
 | `opencode-fallback.jsonc` | Ordered 14-model failover chain (Kimi → DeepSeek → Qwen → ...) |
 | `rate-limit-fallback.json` | Legacy 17-model cycle chain with 5-min cooldown |
 | `plugins/context-guard/index.ts` | Local plugin: detects context overflow, auto-escalates to larger model |
+| `skills/ms-store-check/SKILL.md` | Skill: Microsoft Store certification / MSIX readiness audit |
 | `SETUP.md` | Detailed step-by-step replication guide |
 | `scripts/setup.ps1` | PowerShell script to automate installation |
 
