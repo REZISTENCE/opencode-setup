@@ -156,7 +156,10 @@ Supporting installs: GitHub MCP binary at `C:\tools\mcp\github-mcp-server.exe`; 
 - Project root: **`D:\Projects`** — ACLs: Users `(OI)(CI)M`, Administrators/SYSTEM full; write-tested. Outside CFA's protected set.
 - CFA re-enabled via `C:\tools\enable-cfa.ps1` (elevated); allow-listed: opencode-cli, node, git, gh, powershell, pwsh, uv, uvx.
 - Default project migrated to **`D:\Projects\Default Project`** (2026-12-29); MCP paths point there (`mcp-git` repo + `mcp-filesystem` under `D:\Projects`).
-- `D:\TempSAVES\DOCS\Default Project` is a leftover copy (`node_modules`, `target`, `dist`, `opencode-github-setup` were not copied); safe to delete once nothing is running from it.
+- Old project folder `D:\TempSAVES\DOCS\Default Project`: contents deleted 2026-12-29; server-side
+  session/project routing migrated to `D:\Projects\Default Project` in `opencode.db`
+  (routing columns only; conversation content untouched; backup `opencode.db.bak-20261229-195238`).
+  The empty husk auto-removes via `C:\tools\delete-old-folder.ps1` on session close/reboot.
 - **Self-healing allow-list:** `C:\tools\enable-cfa.ps1` resolves the opencode-cli exe at
   runtime (never hardcodes the versioned path) and a scheduled task
   (`CFA AllowList Refresh`, logon + daily 12:00, elevated) re-runs it automatically after
