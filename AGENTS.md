@@ -24,3 +24,40 @@ approval — relocation is the last resort, not the first response.
   `scripts\mcp-toggle.ps1 <server> -On`.
 - Config lives in `~\.config\opencode` (a git clone of REZISTENCE/opencode-setup): edit,
   commit, push there. Projects live in `D:\Projects`.
+
+## Communication Style
+- Keep responses short, concise, and to the point unless asked otherwise.
+
+## Environment & Execution Check (Ask First)
+- Before executing plans or spawning sub-agents, check whether the active provider is a
+  **local model** (e.g., Ollama/localhost) or a **cloud API**.
+- If unclear or running locally, **ask the user first**:
+  1. Are we running on a single local GPU or cloud APIs?
+  2. Should sub-agents run **sequentially** (avoid VRAM/queue bottlenecks on local hardware)
+     or **in parallel**?
+- Adapt sub-agent concurrency and model routing based on the answer.
+
+## Plan Mode Rules
+- In Plan mode, **must** ask clarifying questions before proceeding.
+- Never assume design choices, tech stack, or features.
+- Use sub-agents or background agents for research when approved for the hardware setup.
+- Use background agents to review different aspects of the plan before presenting it.
+
+## Build / Edit Mode Rules (Sub-Agent Delegation)
+- Act as a coordinator; delegate implementation to sub-agents to protect the main context.
+- Sub-agents return only a concise final summary of what they completed.
+- **Cloud APIs:** run independent tasks in parallel; complex tasks to flagship models,
+  simple tasks (docs) to faster models.
+- **Local hardware:** sub-agents sequentially (one at a time) unless the user explicitly
+  approves parallel; keep context/summaries compact.
+
+## Code Quality & Verification
+- After completing features, run available verification commands (`lint`, `typecheck`,
+  `test`, `build`).
+- Strictly follow project database rules, security checks, and testing frameworks.
+
+## UI & Design System
+- Always follow the project's UI design system for components/pages.
+- Read and strictly adhere to `design.md` (colors, borders, spacing, typography) before
+  writing UI code. If a project has no `design.md`, ask the user before inventing tokens.
+- After significant UI changes that introduce new tokens or patterns, update `design.md`.
