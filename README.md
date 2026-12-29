@@ -21,7 +21,15 @@ git clone https://github.com/YOUR-USERNAME/opencode-setup.git
 cd opencode-setup
 ```
 
-### 2. Copy config to OpenCode
+### 2. Install (script) or copy config manually
+
+Or run `pwsh -NoProfile -File scripts/setup.ps1` — it does everything below plus MCP
+dependencies (GitHub MCP binary, uv, token wrapper).
+
+<details>
+<summary>Manual copy</summary>
+
+### 2b. Copy config to OpenCode
 ```powershell
 # Copy main config
 Copy-Item opencode.jsonc "$env:USERPROFILE\.config\opencode\opencode.jsonc"
@@ -35,7 +43,11 @@ Copy-Item rate-limit-fallback.json "$env:USERPROFILE\.config\opencode\rate-limit
 # Copy context-guard plugin
 New-Item -ItemType Directory -Path "$env:USERPROFILE\.config\opencode\plugins\context-guard" -Force
 Copy-Item plugins\context-guard\index.ts "$env:USERPROFILE\.config\opencode\plugins\context-guard\index.ts"
+Copy-Item AGENTS.md "$env:USERPROFILE\.config\opencode\AGENTS.md"
+Copy-Item skills -Destination "$env:USERPROFILE\.config\opencode\skills" -Recurse -Force
 ```
+
+</details>
 
 ### 3. Set environment variables
 ```powershell
@@ -69,6 +81,10 @@ Copy-Item plugins\context-guard\index.ts "$env:USERPROFILE\.config\opencode\plug
 | `rate-limit-fallback.json` | Legacy 17-model cycle chain with 5-min cooldown |
 | `plugins/context-guard/index.ts` | Local plugin: detects context overflow, auto-escalates to larger model |
 | `skills/ms-store-check/SKILL.md` | Skill: Microsoft Store certification / MSIX readiness audit |
+| `AGENTS.md` | Global agent rules: retry protocol, model/MCP conventions, design-system rules |
+| `scripts/retry.ps1` | Wait-&-retry wrapper for permission errors (3×60s, never relocate) |
+| `scripts/mcp-toggle.ps1` | Flip MCP servers on/off in opencode.jsonc |
+| `scripts/github-mcp-start.ps1` | GitHub MCP token wrapper (gh keyring or GITHUB_PAT) |
 | `SETUP.md` | Detailed step-by-step replication guide |
 | `scripts/setup.ps1` | PowerShell script to automate installation |
 

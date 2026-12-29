@@ -39,24 +39,30 @@ Verify:
 opencode-cli --version
 ```
 
-## Step 3: Copy Configuration Files
+## Step 3: Clone and Install
+
+```powershell
+git clone https://github.com/REZISTENCE/opencode-setup.git
+cd opencode-setup
+pwsh -NoProfile -File scripts/setup.ps1
+```
+
+`setup.ps1` copies the config, fallback chains, and context-guard plugin into
+`~\.config\opencode`, installs AGENTS.md rules and skills, installs the GitHub MCP binary +
+token wrapper into `C:\tools\mcp`, and installs `uv` (for the Python reference MCP servers).
+
+Manual equivalent, if you prefer:
 
 ```powershell
 $configDir = "$env:USERPROFILE\.config\opencode"
 New-Item -ItemType Directory -Path $configDir -Force
-
-# Main config
 Copy-Item opencode.jsonc "$configDir\opencode.jsonc"
-
-# Fallback chain
 Copy-Item opencode-fallback.jsonc "$configDir\opencode-fallback.jsonc"
-
-# Legacy rate-limit fallback
 Copy-Item rate-limit-fallback.json "$configDir\rate-limit-fallback.json"
-
-# Context-guard plugin
 New-Item -ItemType Directory -Path "$configDir\plugins\context-guard" -Force
 Copy-Item plugins\context-guard\index.ts "$configDir\plugins\context-guard\index.ts"
+Copy-Item AGENTS.md "$configDir\AGENTS.md"
+Copy-Item skills -Destination "$configDir\skills" -Recurse -Force
 ```
 
 ## Step 4: Restart OpenCode
@@ -86,10 +92,15 @@ Get-Content "$env:USERPROFILE\.local\share\opencode\log\opencode.log" -Tail 20 |
 
 ## Step 6: Set Default Model (if needed)
 
-If you want to override the default:
-```powershell
-& $cli config set model nvidia/moonshotai/kimi-k3.1-pro
+Edit `"model"` at the top of `~\.config\opencode\opencode.jsonc`, e.g.:
+
+```jsonc
+"model": "nvidia/moonshotai/kimi-k3.1-pro",
 ```
+
+Conventions that come with this setup: projects live in `D:\Projects`; permission errors
+follow the wait-&-retry protocol in `AGENTS.md` (3×60s, never relocate); MCP servers ship
+disabled and are enabled per-project with `scripts\mcp-toggle.ps1 <server> -On`.
 
 ## Step 7: Optional — Install Local AI Stack
 
