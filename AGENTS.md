@@ -57,7 +57,9 @@ approval — relocation is the last resort, not the first response.
 - Strictly follow project database rules, security checks, and testing frameworks.
 
 ## UI & Design System
-- Always follow the project's UI design system for components/pages.
-- Read and strictly adhere to `design.md` (colors, borders, spacing, typography) before
-  writing UI code. If a project has no `design.md`, ask the user before inventing tokens.
-- After significant UI changes that introduce new tokens or patterns, update `design.md`.
+- Follow the project's **active** design system: by default the as-built spec (`UI-SPEC.md`
+  §5 in this project). Alternate selectable styles in `design.md` apply only when the user
+  explicitly chooses one; if ambiguous, ask which style before writing UI code.
+- Do not invent new colors, arbitrary spacing, or unapproved fonts.
+- After significant UI changes that introduce new tokens or patterns, update the active
+  design doc, or add the new pattern to the chosen style in `design.md`.
